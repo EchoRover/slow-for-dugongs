@@ -12,9 +12,9 @@ Dugongs. The Environment Agency's aerial surveys counted between 2,762 and 3,154
 
 ## 2. What threatens it
 
-The same slides give the causes of recorded dugong deaths, 2015 to 2022: drowning (mostly fishing nets) 60.4%, unknown 31%, **vessel strike 8.6%**.
+The same slides give the causes of recorded dugong deaths, 2015 to 2022: drowning 60.4%, unknown 31%, **vessel strike 8.6%**. The agency's dugong page names entrapment in abandoned fishing nets first among the key threats, then habitat loss, pollution and boat collisions.
 
-We address the 8.6%. Nets kill far more and this does nothing about them. We picked vessel strike because it is the one cause a single driver removes alone, by slowing down, and because the people most likely to cross a reserve without knowing it are visitors on hired boats and jet skis.
+We address the 8.6%. Drowning kills far more and this does nothing about it. We picked vessel strike because it is the one cause a single driver removes alone, by slowing down, and because the people most likely to cross a reserve without knowing it are visitors on hired boats and jet skis.
 
 ## 3. Who uses it
 
