@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow for Dugongs: evidence and limits</title>
+<style>
+  body { margin: 0; background: #f2f1ea; color: #101c21; font: 18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  main { width: min(760px, 100%); margin: 0 auto; padding: 48px 22px 90px; }
+  h1 { font-size: 2.2rem; line-height: 1.1; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 44px 0 10px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid #d2d5cd; }
+  li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">Back to Slow for Dugongs</a></p>
+  <h1>Evidence and limits</h1>
+
+  <h2>What is protected</h2>
+  <p>Dugongs in Abu Dhabi waters. The Environment Agency's aerial surveys counted between 2,762 and 3,154 animals from 2004 to 2021 (<a href="https://www.cms.int/sites/default/files/document/ag-dugong-workshop_2023-UAE.pdf">Environment Agency slides for the 2023 dugong workshop</a>). The agency says most live around the Marawah and Al Yasat reserves, both off Al Dhafra (<a href="https://ead.gov.ae/en/Discover-Our-Biodiversity/Mammals/Dugong">Environment Agency, dugong page</a>).</p>
+
+  <h2>What threatens it, and how much of that we touch</h2>
+  <p>The same slides give the causes of recorded dugong deaths from 2015 to 2022:</p>
+  <table>
+    <tr><th>Cause</th><th>Share</th></tr>
+    <tr><td>Drowning, mostly in fishing nets</td><td>60.4%</td></tr>
+    <tr><td>Unknown</td><td>31%</td></tr>
+    <tr><td>Vessel strike</td><td>8.6%</td></tr>
+  </table>
+  <p>This project addresses the 8.6%. Nets kill far more dugongs and nothing here helps with that. We chose vessel strike because it is the one cause a single boat driver removes alone, in the moment, by slowing down.</p>
+
+  <h2>Who it is for, and why we think that</h2>
+  <p>A private skipper has little reason to install something that nags. A boat or jet-ski hire business does: it owns the boat, hands it to people who do not know the water, and can make this part of the hire. That is our reasoning. <strong>No hire business has been asked yet.</strong></p>
+
+  <h2>The zones</h2>
+  <ul>
+    <li>The two zones are the outlines of the Marawah Marine Biosphere Reserve and the Al Yasat Marine Protected Area as drawn in OpenStreetMap (ways 1327190396 and 1334761778, © OpenStreetMap contributors, ODbL), fetched on 15 December 2026.</li>
+    <li>They are reserve outlines, not seagrass maps, and we have not checked them against the agency's own boundary files. A whole reserve is a blunt zone: Marawah alone covers thousands of square kilometres. Real use needs the agency's seagrass and feeding-ground layers.</li>
+    <li>"8 knots" is a slow speed we suggest. It is not a legal limit and we do not know the reserves' own rules for vessels.</li>
+  </ul>
+
+  <h2>What the page measures</h2>
+  <ul>
+    <li>For each trip: how many times the boat entered a zone, how many times it was too fast inside, and how many seconds it took to get under the limit after the alarm.</li>
+    <li>"Too fast" means above the limit on entry, or above the limit plus a margin for five seconds while inside. "Slowed" means under the limit for five seconds running. Location fixes worse than 50 metres are ignored.</li>
+    <li>Trips stay on the device. Nothing is uploaded. The rental desk screen reads only what is stored on that phone.</li>
+  </ul>
+
+  <h2>What is simulated</h2>
+  <ul>
+    <li>The sample trip is generated in the page: a boat at 20 knots that starts to slow five seconds after the alarm. Its "13 seconds to slow" is a property of that script, not a measurement of anyone.</li>
+    <li>The on-foot test uses your real location, a 20 metre circle around the spot you choose and a limit of 2 metres a second. It tests that the alarm and the record work. It says nothing about how boat drivers behave.</li>
+  </ul>
+
+  <h2>Tests with real people</h2>
+  <p>Not run yet. The protocol and results table are in <code>EVIDENCE.md</code> in the repository. Nothing has been tried on a boat.</p>
+
+  <h2>Others working on this</h2>
+  <p>Another entry in this hackathon, Hadi, also warns boats over dugong feeding grounds, using seagrass maps and a screen for rangers. We learned of it on 15 December. This project differs in who it is for (the hire desk) and is behind it on zone data.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slow for Dugongs</title>
+<meta name="description" content="A hired boat that tells its driver when to slow down inside Al Dhafra's marine reserves, and shows the rental desk how the trip went.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-view="home">
+
+<main id="home" class="view">
+  <canvas id="home-chart" aria-label="Outlines of the Al Yasat and Marawah marine reserves off the Al Dhafra coast" role="img"></canvas>
+  <div class="home-inner">
+    <p class="wordmark">Slow for Dugongs</p>
+    <h1>The boat tells its driver when to slow down.</h1>
+    <p class="home-body">About 3,000 dugongs live off Al Dhafra, most of them inside two marine reserves. Someone on a hired boat or jet ski cannot see where a reserve begins. This rides on the rental's phone, sounds when the boat is too fast inside one, and shows the rental desk how each trip went.</p>
+    <div class="home-actions">
+      <button class="pill solid" id="go-sample" type="button">Watch a sample trip</button>
+      <button class="pill" id="go-foot" type="button">Test it on foot</button>
+    </div>
+    <form class="home-start" id="start-form" novalidate>
+      <label for="trip-label">Boat or renter</label>
+      <div class="start-row">
+        <input id="trip-label" type="text" maxlength="24" placeholder="Jet ski 4" autocomplete="off">
+        <select id="trip-limit" aria-label="Slow speed inside a reserve">
+          <option value="6">6 knots</option>
+          <option value="8" selected>8 knots</option>
+          <option value="10">10 knots</option>
+        </select>
+        <button class="pill" type="submit">Start a real trip</button>
+      </div>
+    </form>
+    <nav class="home-links" aria-label="More">
+      <button class="link" id="go-desk" type="button">Rental desk</button>
+      <a href="evidence.html">Evidence and limits</a>
+      <a href="https://github.com/EchoRover/slow-for-dugongs">Code</a>
+    </nav>
+  </div>
+</main>
+
+<section id="trip" class="view" hidden>
+  <p class="trip-kind" id="trip-kind"></p>
+  <div class="trip-speed"><span id="trip-number">0</span><span id="trip-unit">kn</span></div>
+  <p class="trip-status" id="trip-status" role="status" aria-live="assertive"></p>
+  <p class="trip-detail" id="trip-detail"></p>
+  <canvas id="trip-chart" aria-hidden="true"></canvas>
+  <div class="trip-actions">
+    <button class="pill" id="set-zone" type="button" hidden>Set the zone here</button>
+    <button class="pill" id="saw-one" type="button">I saw a dugong</button>
+    <button class="pill solid" id="end-trip" type="button">End trip</button>
+  </div>
+</section>
+
+<section id="summary" class="view" hidden>
+  <div class="page-inner">
+    <p class="wordmark">Slow for Dugongs</p>
+    <h2 id="sum-head"></h2>
+    <p class="sum-kind" id="sum-kind"></p>
+    <ul class="sum-list" id="sum-list"></ul>
+    <div class="page-actions">
+      <button class="pill solid dark" id="sum-csv" type="button">Export this trip</button>
+      <button class="pill dark" id="sum-desk" type="button">Rental desk</button>
+      <button class="pill dark" id="sum-home" type="button">Back to the start</button>
+    </div>
+  </div>
+</section>
+
+<section id="desk" class="view" hidden>
+  <div class="page-inner">
+    <p class="wordmark">Slow for Dugongs</p>
+    <h2>Rental desk</h2>
+    <p class="desk-body">Every trip made on this device. Hand the phone out with the boat, read it when the boat comes back.</p>
+    <div class="desk-table" id="desk-table"></div>
+    <div class="page-actions">
+      <button class="pill solid dark" id="desk-csv" type="button">Export all trips</button>
+      <button class="pill dark" id="desk-home" type="button">Back to the start</button>
+    </div>
+  </div>
+</section>
+
+<script src="js/geo.js"></script>
+<script src="js/monitor.js"></script>
+<script src="js/zones.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/alarm.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
