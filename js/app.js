@@ -421,7 +421,7 @@ function endTrip() {
 }
 
 function kindText(kind) {
-  return kind === "foot" ? "On-foot test" : "Real trip";
+  return kind === "foot" ? "On-foot test" : kind === "sample" ? "Simulated" : "Real trip";
 }
 
 function renderSummary(record) {
@@ -467,11 +467,25 @@ function download(name, text) {
   URL.revokeObjectURL(anchor.href);
 }
 
+let showSampleTrips = false;
+
 function renderDesk() {
-  const trips = savedTrips().slice().reverse();
+  const realTrips = savedTrips().slice().reverse();
+  const examples = showSampleTrips ? sampleDay(ZONES).map((trip) => ({
+    kind: "sample", label: trip.label, summary: trip.summary, track: trip.session.track, limitMs: CROSSING_CONFIG.limit,
+  })) : [];
+  const trips = [...examples, ...realTrips];
   const box = el("desk-table");
   box.innerHTML = "";
-  el("desk-csv").hidden = !trips.length;
+  el("desk-csv").hidden = !realTrips.length;
+  el("desk-sample").textContent = showSampleTrips ? "Hide simulated trips" : "Show simulated trips";
+  el("desk-sample").setAttribute("aria-pressed", String(showSampleTrips));
+  if (showSampleTrips) {
+    const notice = document.createElement("p");
+    notice.className = "desk-body";
+    notice.textContent = "Simulated examples, not real trips or evidence. They are not saved or exported.";
+    box.appendChild(notice);
+  }
   if (!trips.length) {
     const empty = document.createElement("p");
     empty.className = "desk-empty";
@@ -486,7 +500,7 @@ function renderDesk() {
   trips.forEach((record) => {
     const s = record.summary;
     const row = document.createElement("tr");
-    const when = new Date(record.startedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const when = record.kind === "sample" ? "Example" : new Date(record.startedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
     const cells = [when, record.label || "Not named", kindText(record.kind), null, resultLine(s), s.zonesEntered, s.tooFast, s.tooFast ? `${s.slowedWithin30} of ${s.tooFast}` : "None needed"];
     cells.forEach((value) => {
       const cell = document.createElement("td");
@@ -507,6 +521,7 @@ function renderDesk() {
 }
 
 el("go-foot").addEventListener("click", () => beginTrip("foot", el("trip-label").value.trim(), 0));
+el("desk-sample").addEventListener("click", () => { showSampleTrips = !showSampleTrips; renderDesk(); });
 el("start-form").addEventListener("submit", (event) => {
   event.preventDefault();
   beginTrip("boat", el("trip-label").value.trim(), Number(el("trip-limit").value));
