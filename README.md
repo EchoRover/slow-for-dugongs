@@ -75,7 +75,6 @@ We don't know yet, and we would rather say that than pretend. What the tool does
 - A whole reserve is a blunt zone. Real use needs the agency's seagrass and feeding-ground maps.
 - 8 knots is the slow speed we suggest. It is not a legal limit.
 - A phone in a dry bag might not be heard. We have not tested that.
-- Another team in this hackathon, **Hadi**, also warns boats over dugong feeding grounds. They use seagrass maps and have a screen for rangers. We found out about them on 15 December. Ours is aimed at a different person, the hire desk, and theirs is ahead of ours on zone data.
 
 ## Run it yourself
 
