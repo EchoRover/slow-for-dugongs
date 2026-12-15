@@ -89,6 +89,6 @@ Where things are: `index.html` and `evidence.html` are the two pages, `css/style
 
 ## Credits
 
-We are team Bueno: Evan Johan Tobias and Sumedh Nitin Jamsandekar. We wrote all of the code during the hackathon. Reserve outlines and coastline are © OpenStreetMap contributors (ODbL). The footage and photographs are from Wikimedia Commons, and each file, its author and its licence are listed on the [evidence page](https://echorover.github.io/slow-for-dugongs/evidence.html).
+Team Bueno: Evan Johan Tobias, Sumedh Nitin Jamsandekar, Paul Tiju and Tarunika. The code was written during the hackathon. Reserve outlines and coastline are © OpenStreetMap contributors (ODbL). The footage and photographs are from Wikimedia Commons, and each file, its author and its licence are listed on the [evidence page](https://echorover.github.io/slow-for-dugongs/evidence.html).
 
 MIT licence.
