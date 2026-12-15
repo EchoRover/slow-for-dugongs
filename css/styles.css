@@ -71,7 +71,9 @@ button, input, select { font: inherit; color: inherit; }
 #stage-chart { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 80%, transparent 100%); }
 .crossing-grid { position: relative; width: min(1320px, 100%); margin: 0 auto; min-height: max(100svh, 760px); padding: 12svh clamp(20px, 4vw, 56px) 11svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; pointer-events: none; }
 .crossing-grid > * { pointer-events: auto; }
-.crossing-copy { align-self: start; max-width: 420px; }
+.crossing-grid::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 46%; pointer-events: none; background: linear-gradient(90deg, rgba(196, 225, 227, 0.96) 0%, rgba(196, 225, 227, 0.9) 55%, rgba(196, 225, 227, 0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 72%); mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 72%); }
+.crossing-copy { position: relative; z-index: 1; align-self: start; max-width: 420px; }
+.phone { position: relative; z-index: 1; }
 .crossing h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
 .crossing-line { margin: 18px 0 22px; min-height: 3.2em; font-size: 1.12rem; font-weight: 500; }
 .crossing-controls { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -98,6 +100,14 @@ button, input, select { font: inherit; color: inherit; }
 .screen-detail { margin-top: 2cqw; min-height: 2.9em; font-size: max(0.84rem, 4.3cqw); color: rgba(255, 255, 255, 0.92); max-width: 30em; }
 .screen-map { position: relative; flex: 1 1 0; min-height: 90px; margin-top: 2cqw; }
 .screen-chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+@container (min-width: 900px) {
+  .screen { display: grid; grid-template-columns: minmax(340px, 38%) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 32px; align-content: start; }
+  .screen > * { grid-column: 1; }
+  .screen-map { grid-column: 2; grid-row: 1 / -1; margin-top: 0; min-height: 0; }
+  #trip .screen-speed { font-size: clamp(7rem, 17cqw, 16rem); }
+  #trip .screen-status { font-size: clamp(2rem, 3.6cqw, 3.6rem); }
+}
 
 /* sample day on the desk band */
 .deskband { background: var(--sand); padding: 9svh 0 22svh; position: relative; z-index: 1; }
@@ -180,6 +190,7 @@ button, input, select { font: inherit; color: inherit; }
   .hero-caption { left: 20px; right: auto; bottom: 14px; }
   .hero .pill { width: 100%; }
 
+  .crossing-grid::before { display: none; }
   .crossing { min-height: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--water) 0%, var(--water) 88%, var(--sand) 100%); }
   .crossing-grid { display: contents; }
   .crossing-copy { order: 0; max-width: none; padding: 8svh 20px 4px; position: relative; z-index: 2; }

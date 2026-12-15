@@ -133,6 +133,13 @@ function crossingEvent(event) {
   if (event.type === "ENTER_OK" && crossing.phase !== "done") setLine("Inside the reserve and under the limit.");
 }
 
+function followLine() {
+  const session = crossing.session;
+  if (crossing.phase !== "alarm" || session.monitor.mode !== "fast" || session.speed === null) return;
+  const knots = Math.round(session.speed / KNOT);
+  if (session.speed < CROSSING_PLAN.cruise * KNOT * 0.95) setLine(`Slowing. ${knots} knots. The alarm stays on until it has held under 8 for five seconds.`);
+}
+
 function crossingStep(now) {
   if (!crossing.playing) return;
   const dt = Math.min(0.1, (now - crossing.last) / 1000);
@@ -153,6 +160,7 @@ function crossingStep(now) {
       setLine(`Reserve ahead, ${roundedMetres(crossing.session.ahead.metres)}. The phone warns before the edge.`);
     }
   }
+  followLine();
   crossingCamera(dt, toEdge);
   drawCrossing();
   if (crossing.index >= fixes.length) return finishCrossing();
