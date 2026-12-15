@@ -108,7 +108,7 @@ function annotateFast(canvas, projection) {
   const a = projection.place(fastPoints[0].lon, fastPoints[0].lat);
   const b = projection.place(fastPoints[fastPoints.length - 1].lon, fastPoints[fastPoints.length - 1].lat);
   const context = canvas.getContext("2d");
-  context.font = "700 15px 'DM Sans', sans-serif";
+  context.font = "700 15px 'Overpass', sans-serif";
   context.fillStyle = "#a3200f";
   context.textAlign = "right";
   context.fillText(crossing.fastLabel || "", a[0] - 14, a[1] - 12);

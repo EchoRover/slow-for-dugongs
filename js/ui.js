@@ -79,7 +79,7 @@ function drawSea(context, width, height, view, theme) {
     context.strokeStyle = theme.grid;
     context.fillStyle = theme.soft;
     context.lineWidth = 1;
-    context.font = "500 11px 'DM Sans', sans-serif";
+    context.font = "500 11px 'Overpass', sans-serif";
     context.textAlign = "left";
     const step = view.grid;
     context.beginPath();
@@ -151,16 +151,16 @@ function drawSea(context, width, height, view, theme) {
       }
       if (!best) return;
       context.fillStyle = theme.zoneLine;
-      context.font = `700 ${fontSize}px 'DM Sans', sans-serif`;
+      context.font = `700 ${fontSize}px 'Overpass', sans-serif`;
       context.fillText(zone.short.toUpperCase().split("").join("\u200a"), best.gx, best.gy);
-      context.font = `500 ${fontSize - 1}px 'DM Sans', sans-serif`;
+      context.font = `500 ${fontSize - 1}px 'Overpass', sans-serif`;
       context.fillStyle = theme.soft;
       context.fillText("marine reserve", best.gx, best.gy + 16);
     });
   }
   if (view.places) {
     context.fillStyle = theme.ink;
-    context.font = "500 12px 'DM Sans', sans-serif";
+    context.font = "500 12px 'Overpass', sans-serif";
     PLACES.forEach((placeInfo) => {
       const [x, y] = place(placeInfo.lon, placeInfo.lat);
       if (x < 20 || x > width - 20 || y < 20 || y > height - 20) return;
@@ -195,7 +195,7 @@ function drawScale(context, width, height, projection, theme, metres, label, x, 
   context.moveTo(x, y - 4);
   context.lineTo(x, y + 4);
   context.stroke();
-  context.font = "500 12px 'DM Sans', sans-serif";
+  context.font = "500 12px 'Overpass', sans-serif";
   context.textAlign = "right";
   context.fillText(label, x, y - 9);
 }
