@@ -60,10 +60,10 @@ function crossingRate(metresToEdge) {
 
 function crossingCamera(dt, metresToEdge) {
   const settled = crossing.slowedAt !== null;
-  const wanted = settled ? 1500 : clamp(1600 + Math.max(0, metresToEdge) * 2.2, 1600, 85000);
+  const wanted = settled ? 24000 : clamp(22000 + Math.max(0, metresToEdge) * 2.2, 22000, 85000);
   const blend = 1 - Math.exp(-dt * (settled ? 1.4 : 5));
   crossing.span += (wanted - crossing.span) * blend;
-  const follow = clamp(1 - (crossing.span - 6000) / 40000, 0, 1);
+  const follow = clamp(1 - (crossing.span - 22000) / 40000, 0, 1);
   const boat = crossing.boat;
   crossing.centre = { lat: REGION_CENTRE.lat + (boat.lat - REGION_CENTRE.lat) * follow, lon: REGION_CENTRE.lon + (boat.lon - REGION_CENTRE.lon) * follow };
 }
@@ -80,7 +80,7 @@ function drawCrossing() {
     centre: crossing.centre,
     span: crossing.span,
     anchorX: wide ? 0.43 : 0.5,
-    anchorY: wide ? 0.6 : 0.5,
+    anchorY: 0.58,
     labelBiasX: wide ? 300 : 120,
     labelBiasY: wide ? -230 : -120,
     grid: gridFor(crossing.span),
@@ -168,7 +168,7 @@ function finishCrossing() {
 }
 
 function playCrossing() {
-  if (crossing.playing) return;
+  if (crossing.playing || reducedMotion) return;
   resetCrossing();
   alarm.unlock(false);
   crossing.playing = true;
@@ -179,6 +179,25 @@ function playCrossing() {
   button.textContent = "Playing";
   setLine("A rental boat leaves the coast at 20 knots.");
   crossing.frame = requestAnimationFrame(crossingStep);
+}
+
+function showCrossingEnd() {
+  resetCrossing();
+  crossing.sound = false;
+  const fixes = crossing.sim.fixes;
+  for (let i = 0; i < fixes.length; i += 1) {
+    const fix = fixes[i];
+    crossing.boat = { lat: fix.lat, lon: fix.lon, speed: fix.speed };
+    crossing.session.fix(fix).forEach(crossingEvent);
+    if (crossing.slowedAt !== null && fix.t > crossing.slowedAt + 12) break;
+  }
+  crossing.span = 24000;
+  crossing.centre = { lat: crossing.boat.lat, lon: crossing.boat.lon };
+  crossing.phase = "done";
+  stageEl("crossing-play").hidden = true;
+  stageEl("crossing-sound").hidden = true;
+  stageEl("crossing-note").textContent = "Simulated trip. Nothing here was measured.";
+  drawCrossing();
 }
 
 function stopCrossing() {
@@ -247,6 +266,7 @@ function revealOnScroll() {
 
 function setupStage() {
   prepareCrossing();
+  if (reducedMotion) showCrossingEnd();
   buildSheet();
   watchHero();
   revealOnScroll();
@@ -256,7 +276,7 @@ function setupStage() {
     const anchor = narrow ? stageEl("crossing-line") : stageEl("crossing");
     const top = anchor.getBoundingClientRect().top + window.scrollY - (narrow ? 24 : 0);
     window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
-    setTimeout(playCrossing, reducedMotion ? 0 : 700);
+    if (!reducedMotion) setTimeout(playCrossing, 700);
   });
   const sound = stageEl("crossing-sound");
   sound.addEventListener("click", () => {

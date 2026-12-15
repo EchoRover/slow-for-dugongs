@@ -230,8 +230,8 @@ function resultLine(summary) {
   if (summary.slowed > 0) return `Slowed in ${summary.meanSecondsToSlow} s`;
   return "Too fast, not yet slowed";
 }
-const SIM_START = { lat: 24.2, lon: 52.68 };
-const SIM_AIM = { lat: 24.45, lon: 53.3 };
+const SIM_START = { lat: 24.215, lon: 52.7 };
+const SIM_AIM = { lat: 24.22, lon: 53.3 };
 
 function pointAlong(start, aim, metres) {
   const total = metresBetween(start, aim);
@@ -274,6 +274,7 @@ function simulateCrossing(zones, plan) {
     metres += turned ? -speed : speed;
     t += 1;
     if (plan.leaveAt !== undefined && enteredAt !== null && t - enteredAt >= plan.leaveAt) break;
+    if (plan.maxSeconds !== undefined && t >= plan.maxSeconds) break;
   }
   return { fixes, enteredAt, start, aim };
 }
@@ -287,22 +288,36 @@ function runFixes(session, fixes) {
 const CROSSING_PLAN = { cruise: 20, crawl: 6, notice: 5, ramp: 8, tail: 28, leadIn: 0 };
 const CROSSING_CONFIG = { limit: 8 * KNOT, margin: KNOT };
 
+function offsetPoint(point, bearing, metres) {
+  const radians = toRadians(bearing);
+  return {
+    lat: point.lat + (metres * Math.cos(radians)) / 111320,
+    lon: point.lon + (metres * Math.sin(radians)) / (111320 * Math.cos(toRadians(point.lat))),
+  };
+}
+
+function bearingOf(from, to) {
+  const north = (to.lat - from.lat) * 111320;
+  const east = (to.lon - from.lon) * 111320 * Math.cos(toRadians(from.lat));
+  return (Math.atan2(east, north) * 180) / Math.PI;
+}
+
 const DAY_TRIPS = [
-  { label: "Jet ski 4", aimLat: 24.45, plan: { cruise: 22, crawl: 6, notice: 4, ramp: 8, tail: 10 } },
-  { label: "Boat 2", aimLat: 24.55, plan: { cruise: 16, crawl: 6, notice: 1, ramp: 5, tail: 10 } },
-  { label: "Jet ski 1", aimLat: 24.6, plan: { cruise: 7, crawl: 6, notice: 5, ramp: 8, tail: 10 } },
-  { label: "Boat 5", aimLat: 24.45, plan: { cruise: 19, crawl: 6, notice: 22, ramp: 8, tail: 10 } },
-  { label: "Jet ski 2", aimLat: 24.55, plan: { cruise: 24, crawl: 6, notice: 5, ramp: 8, tail: 10, stayFast: true, turnAfter: 22 } },
-  { label: "Jet ski 3", aimLat: 24.6, plan: { cruise: 25, crawl: 6, notice: 9, ramp: 10, tail: 10 } },
+  { label: "Jet ski 4", through: { lat: 24.3, lon: 52.9564 }, bearing: 75, back: 700, plan: { cruise: 22, crawl: 6, notice: 4, ramp: 8, tail: 10 } },
+  { label: "Boat 2", through: { lat: 24.7556, lon: 53.05 }, bearing: 192, back: 700, plan: { cruise: 16, crawl: 6, notice: 1, ramp: 5, tail: 10 } },
+  { label: "Jet ski 1", through: { lat: 24.596, lon: 53.4452 }, bearing: 250, back: 700, plan: { cruise: 7, crawl: 6, notice: 5, ramp: 8, tail: 10 } },
+  { label: "Boat 5", through: { lat: 24.55, lon: 52.9532 }, bearing: 112, back: 700, plan: { cruise: 19, crawl: 6, notice: 22, ramp: 8, tail: 10 } },
+  { label: "Jet ski 2", through: offsetPoint({ lat: 24.7554, lon: 52.9525 }, 135, 90), bearing: 45, back: 700, plan: { cruise: 24, crawl: 6, notice: 5, ramp: 8, tail: 10, stayFast: true, leaveAt: 24 } },
+  { label: "Jet ski 3", through: offsetPoint({ lat: 24.3, lon: 53.6143 }, 90, 150), bearing: 8, back: 500, plan: { cruise: 18, crawl: 6, notice: 5, ramp: 8, tail: 10, maxSeconds: 100 } },
 ];
 
 function sampleDay(zones) {
   return DAY_TRIPS.map((trip) => {
-    const aim = { lat: trip.aimLat, lon: 53.3 };
-    const entry = entryDistance(zones, SIM_START, aim);
-    const sim = simulateCrossing(zones, { ...trip.plan, start: SIM_START, aim, leadIn: entry - 700 });
+    const start = offsetPoint(trip.through, trip.bearing + 180, trip.back);
+    const aim = offsetPoint(trip.through, trip.bearing, 4000);
+    const sim = simulateCrossing(zones, { ...trip.plan, start, aim, leadIn: 0 });
     const session = makeSession({ kind: "sample", zones, config: CROSSING_CONFIG, rawSpeed: true });
     runFixes(session, sim.fixes);
-    return { label: trip.label, session, entry: pointAlong(SIM_START, aim, entry), summary: tripSummary(session.events) };
+    return { label: trip.label, session, bearing: trip.bearing, through: trip.through, summary: tripSummary(session.events) };
   });
 }

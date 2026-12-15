@@ -234,44 +234,41 @@ function drawRun(context, projection, track, boat, theme, options) {
   }
   if (boat && options.wake) {
     const knots = Math.max(0, boat.speed / KNOT);
-    const reach = options.wake * (8 + knots * 7);
-    const spread = options.wake * (3 + knots * 0.9);
+    const reach = options.wake * (10 + knots * 9);
+    const spread = options.wake * (3 + knots * 1.3);
     const [bx, by] = place(boat.lon, boat.lat);
-    let walked = 0;
-    const left = [[bx, by]];
-    const right = [[bx, by]];
-    let px = bx;
-    let py = by;
-    for (let i = track.length - 1; i >= 0 && walked < reach; i -= 1) {
+    let behind = null;
+    for (let i = track.length - 1; i >= 0; i -= 1) {
       const [x, y] = place(track[i].lon, track[i].lat);
-      const step = Math.hypot(x - px, y - py);
-      if (step < 0.5) continue;
-      const nx = -(y - py) / step;
-      const ny = (x - px) / step;
-      walked += step;
-      const w = spread * Math.min(1, walked / reach);
-      left.push([x + nx * w, y + ny * w]);
-      right.push([x - nx * w, y - ny * w]);
-      px = x;
-      py = y;
+      if (Math.hypot(x - bx, y - by) >= 6) {
+        behind = [x, y];
+        break;
+      }
     }
-    if (walked > 2) {
+    if (behind) {
+      const length = Math.hypot(behind[0] - bx, behind[1] - by);
+      const ux = (behind[0] - bx) / length;
+      const uy = (behind[1] - by) / length;
+      const tipX = bx + ux * reach;
+      const tipY = by + uy * reach;
       context.save();
-      context.beginPath();
-      left.forEach((p, i) => (i === 0 ? context.moveTo(p[0], p[1]) : context.lineTo(p[0], p[1])));
-      right.slice().reverse().forEach((p) => context.lineTo(p[0], p[1]));
-      context.closePath();
-      context.fillStyle = theme.wake;
-      context.globalAlpha = 0.5;
-      context.fill();
-      context.globalAlpha = 0.9;
-      context.strokeStyle = theme.wakeEdge || theme.wake;
-      context.lineWidth = 1.5;
-      context.beginPath();
-      left.forEach((p, i) => (i === 0 ? context.moveTo(p[0], p[1]) : context.lineTo(p[0], p[1])));
-      context.moveTo(right[0][0], right[0][1]);
-      right.forEach((p) => context.lineTo(p[0], p[1]));
-      context.stroke();
+      context.lineCap = "round";
+      [1, -1].forEach((side) => {
+        const endX = tipX - uy * spread * side;
+        const endY = tipY + ux * spread * side;
+        [["rgba(12, 52, 65, 0.35)", 3.2], ["rgba(255, 255, 255, 1)", 1.8]].forEach(([colour, width]) => {
+          const fade = context.createLinearGradient(bx, by, endX, endY);
+          fade.addColorStop(0, colour);
+          fade.addColorStop(0.55, colour.replace(/[\d.]+\)$/, "0.55)"));
+          fade.addColorStop(1, colour.replace(/[\d.]+\)$/, "0)"));
+          context.strokeStyle = fade;
+          context.lineWidth = width;
+          context.beginPath();
+          context.moveTo(bx, by);
+          context.lineTo(endX, endY);
+          context.stroke();
+        });
+      });
       context.restore();
     }
   }
@@ -411,7 +408,7 @@ function makeScreen(host, options) {
       places: false,
       labels: !foot,
       labelSize: 12,
-      labelBiasX: 0,
+      labelBiasX: 80,
       labelBiasY: -120,
     });
   }

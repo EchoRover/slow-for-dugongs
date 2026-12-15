@@ -4,8 +4,8 @@ const assert = require("assert");
 
 const context = vm.createContext({});
 const source = ["js/zones.js", "js/coast.js", "js/logic.js", "js/ui.js"].map((file) => fs.readFileSync(__dirname + "/" + file, "utf8")).join("\n");
-vm.runInContext(source + "\nthis.api = { KNOT, metresBetween, insideRing, zoneAt, speedBetween, smoothSpeed, newMonitor, stepMonitor, tripSummary, ZONES, COAST, reserveAhead, metresToRing, metresToEdge, nearestEdge, roundedMetres, makeSession, simulateCrossing, entryDistance, sampleDay, resultLine, describeTrip, runFixes, CROSSING_PLAN, CROSSING_CONFIG, SIM_START, SIM_AIM };", context);
-const { KNOT, metresBetween, insideRing, zoneAt, speedBetween, newMonitor, stepMonitor, tripSummary, ZONES, COAST, reserveAhead, metresToRing, metresToEdge, nearestEdge, roundedMetres, makeSession, simulateCrossing, entryDistance, sampleDay, resultLine, describeTrip, runFixes, CROSSING_PLAN, CROSSING_CONFIG, SIM_START, SIM_AIM } = context.api;
+vm.runInContext(source + "\nthis.api = { KNOT, metresBetween, insideRing, zoneAt, speedBetween, smoothSpeed, newMonitor, stepMonitor, tripSummary, ZONES, COAST, reserveAhead, metresToRing, metresToEdge, nearestEdge, roundedMetres, makeSession, simulateCrossing, entryDistance, sampleDay, resultLine, bearingOf, describeTrip, runFixes, CROSSING_PLAN, CROSSING_CONFIG, SIM_START, SIM_AIM };", context);
+const { KNOT, metresBetween, insideRing, zoneAt, speedBetween, newMonitor, stepMonitor, tripSummary, ZONES, COAST, reserveAhead, metresToRing, metresToEdge, nearestEdge, roundedMetres, makeSession, simulateCrossing, entryDistance, sampleDay, resultLine, bearingOf, describeTrip, runFixes, CROSSING_PLAN, CROSSING_CONFIG, SIM_START, SIM_AIM } = context.api;
 
 const near = (a, b, tolerance) => assert.ok(Math.abs(a - b) <= tolerance, `${a} is not within ${tolerance} of ${b}`);
 near(metresBetween({ lat: 24, lon: 53 }, { lat: 25, lon: 53 }), 111195, 60);
@@ -125,9 +125,18 @@ assert.strictEqual(onLand(SIM_START), false, "the simulated boat starts at sea")
 assert.ok(crossingSession.track.every((p) => !onLand(p)), "the simulated boat never crosses land");
 
 const day = sampleDay(ZONES);
-assert.strictEqual(day.map((t) => resultLine(t.summary)).join("|"), ["Slowed in 11 s", "Slowed in 5 s", "Never too fast", "Slowed in 29 s", "Left still fast", "Slowed in 18 s"].join("|"));
+assert.strictEqual(day.map((t) => resultLine(t.summary)).join("|"), ["Slowed in 11 s", "Slowed in 5 s", "Never too fast", "Slowed in 29 s", "Left still fast", "Did not enter a reserve"].join("|"));
 assert.ok(day.every((t) => t.session.track.length > 5 && t.session.track.every((p) => !onLand(p))), "every sample trip has a track over water");
 assert.strictEqual(resultLine({ zonesEntered: 0 }), "Did not enter a reserve");
+const dayBearings = day.map((t) => t.bearing).sort((a, b) => a - b);
+assert.ok(dayBearings.every((b, i) => i === 0 || b - dayBearings[i - 1] >= 20), "every sample trip has its own approach bearing");
+const heading = (t) => bearingOf(t.session.track[0], t.session.track[t.session.track.length - 1]);
+assert.ok(day.every((t) => Math.abs(((heading(t) - t.bearing + 540) % 360) - 180) < 12), "each track really follows its bearing");
+const entering = day.filter((t) => t.summary.zonesEntered > 0);
+entering.forEach((a, i) => entering.slice(i + 1).forEach((b) => assert.ok(metresBetween(a.through, b.through) > 4000, "entry points are far apart")));
+assert.strictEqual(day[5].session.events.length, 0, "one trip stays outside every reserve");
+assert.strictEqual(day[4].session.events.map((e) => e.type).join(","), "ENTER_FAST,EXIT", "one trip clips a corner and leaves");
+assert.ok(day[5].session.track.every((p) => !zoneAt(p, ZONES)), "the outside trip never touches a reserve");
 
 const walker = makeSession({ kind: "foot", zones: [], config: { limit: 2.0, margin: 0.3 }, limitText: "7 km/h", unit: "km/h" });
 const here = { lat: 24.4, lon: 53.0 };
