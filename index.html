@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Slow for Dugongs</title>
 <meta name="description" content="A hired boat that tells its driver when to slow down inside Al Dhafra's marine reserves, and shows the rental desk how the trip went.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -13,41 +14,98 @@
 <body data-view="home">
 
 <main id="home" class="view">
-  <canvas id="home-chart" aria-label="Outlines of the Al Yasat and Marawah marine reserves off the Al Dhafra coast" role="img"></canvas>
-  <div class="home-inner">
-    <p class="wordmark">Slow for Dugongs</p>
-    <h1>The boat tells its driver when to slow down.</h1>
-    <p class="home-body">About 3,000 dugongs live off Al Dhafra, most of them inside two marine reserves. Someone on a hired boat or jet ski cannot see where a reserve begins. This rides on the rental's phone, sounds when the boat is too fast inside one, and shows the rental desk how each trip went.</p>
-    <div class="home-actions">
-      <button class="pill solid" id="go-sample" type="button">Watch a sample trip</button>
-      <button class="pill" id="go-foot" type="button">Test it on foot</button>
-    </div>
-    <form class="home-start" id="start-form" novalidate>
-      <label for="trip-label">Boat or renter</label>
-      <div class="start-row">
-        <input id="trip-label" type="text" maxlength="24" placeholder="Jet ski 4" autocomplete="off">
-        <select id="trip-limit" aria-label="Slow speed inside a reserve">
-          <option value="6">6 knots</option>
-          <option value="8" selected>8 knots</option>
-          <option value="10">10 knots</option>
-        </select>
-        <button class="pill" type="submit">Start a real trip</button>
-      </div>
-    </form>
-    <nav class="home-links" aria-label="More">
-      <button class="link" id="go-desk" type="button">Rental desk</button>
+
+  <header class="hero" id="hero">
+    <video id="hero-video" muted loop playsinline autoplay preload="auto" poster="media/dugong-grazing-poster.jpg" aria-hidden="true">
+      <source src="media/dugong-grazing.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <nav class="hero-nav" aria-label="More">
+      <button class="link" id="go-desk-top" type="button">Rental desk</button>
       <a href="evidence.html">Evidence and limits</a>
-      <a href="https://github.com/EchoRover/slow-for-dugongs">Code</a>
     </nav>
-  </div>
+    <div class="hero-copy">
+      <h1>Slow for Dugongs</h1>
+      <p class="hero-line">The boat tells its driver when to slow down.</p>
+      <p class="hero-body">Dugongs graze on seagrass in the shallow water off Al Dhafra. A hired boat can cross their reserve without knowing where it begins.</p>
+      <button class="pill solid" id="go-crossing" type="button">Watch a boat cross the reserve</button>
+    </div>
+    <p class="hero-caption">A dugong grazing in the Red Sea.</p>
+  </header>
+
+  <section class="crossing" id="crossing" aria-labelledby="crossing-title">
+    <canvas id="stage-chart" role="img" aria-label="Sea chart of the Al Dhafra coast with the Marawah and Al Yasat marine reserves outlined"></canvas>
+    <div class="crossing-grid">
+      <div class="crossing-copy">
+        <h2 id="crossing-title">A hired boat runs for the Marawah reserve.</h2>
+        <p class="crossing-line" id="crossing-line" aria-live="polite">The phone shows what the driver sees. Press play.</p>
+        <div class="crossing-controls">
+          <button class="pill solid ink" id="crossing-play" type="button">Play</button>
+          <button class="chip on" id="crossing-sound" type="button" aria-pressed="true">Sound on</button>
+        </div>
+        <p class="crossing-note">Simulated trip, sped up between events. Nothing here was measured.</p>
+      </div>
+      <div class="phone">
+        <div class="phone-bezel"><div class="phone-screen" id="phone-screen"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deskband" id="deskband" aria-labelledby="desk-title">
+    <div class="band-inner">
+      <div class="desk-copy">
+        <h2 id="desk-title">When the boat comes back, the desk knows how it went.</h2>
+        <p>Every trip leaves a track over the reserve edge, red where the boat was too fast, and one plain line of result.</p>
+        <button class="link" id="open-desk" type="button">Open the desk for trips on this device</button>
+      </div>
+      <div class="sheet" role="group" aria-label="Sample day sheet">
+        <div class="sheet-head">
+          <p class="sheet-title">Day sheet</p>
+          <p class="sheet-flag">Sample day, simulated</p>
+        </div>
+        <ol class="sheet-rows" id="sheet-rows"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="try" id="try" aria-labelledby="try-title">
+    <img class="try-photo" src="media/shallows-boat.jpg" alt="A small boat pulled up beside shallow green water and a pale beach" loading="lazy">
+    <div class="try-copy">
+      <h2 id="try-title">Try it where you stand.</h2>
+      <p>Set a zone on the ground, walk out, and come back in fast. The phone does what it would do on the water.</p>
+      <div class="try-actions">
+        <button class="pill solid ink" id="go-foot" type="button">Test it on foot</button>
+      </div>
+      <form class="start-form" id="start-form" novalidate>
+        <label for="trip-label">Or start a real trip on a boat or jet ski</label>
+        <div class="start-row">
+          <input id="trip-label" type="text" maxlength="24" placeholder="Jet ski 4" autocomplete="off">
+          <select id="trip-limit" aria-label="Slow speed inside a reserve">
+            <option value="6">6 knots</option>
+            <option value="8" selected>8 knots</option>
+            <option value="10">10 knots</option>
+          </select>
+          <button class="pill ink" type="submit">Start a real trip</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="close" id="close">
+    <img class="close-photo" src="media/marawah-dugongs.jpg" alt="Dugongs surfacing in calm green water" loading="lazy">
+    <div class="close-copy">
+      <p class="close-line">A boat cannot see where a reserve begins. The phone can.</p>
+      <nav class="close-links" aria-label="More">
+        <a href="evidence.html">Evidence and limits</a>
+        <a href="https://github.com/EchoRover/slow-for-dugongs">Code</a>
+        <button class="link" id="go-desk" type="button">Rental desk</button>
+      </nav>
+    </div>
+  </footer>
 </main>
 
 <section id="trip" class="view" hidden>
-  <p class="trip-kind" id="trip-kind"></p>
-  <div class="trip-speed"><span id="trip-number">0</span><span id="trip-unit">kn</span></div>
-  <p class="trip-status" id="trip-status" role="status" aria-live="assertive"></p>
-  <p class="trip-detail" id="trip-detail"></p>
-  <canvas id="trip-chart" aria-hidden="true"></canvas>
+  <div id="trip-screen"></div>
   <div class="trip-actions">
     <button class="pill" id="set-zone" type="button" hidden>Set the zone here</button>
     <button class="pill" id="saw-one" type="button">I saw a dugong</button>
@@ -82,11 +140,10 @@
   </div>
 </section>
 
-<script src="js/geo.js"></script>
-<script src="js/monitor.js"></script>
 <script src="js/zones.js"></script>
-<script src="js/chart.js"></script>
-<script src="js/alarm.js"></script>
-<script src="js/main.js"></script>
+<script src="js/coast.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

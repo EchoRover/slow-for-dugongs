@@ -30,7 +30,7 @@ This is our reasoning, not a finding. No hire business has been asked yet.
 4. When the boat has been under the limit for five seconds the alarm stops and the screen turns green.
 5. At the end, the trip is saved on the phone. The rental desk screen lists every trip: times entered, times too fast, how many slowed within 30 seconds, average seconds to slow. Everything exports as CSV.
 
-Two ways to see it without a boat: a **sample trip** (generated, labelled as simulated) and an **on-foot test** that puts a 20 metre zone where you stand, with a walking-pace limit.
+Two ways to see it without a boat: a **simulated crossing** on the page (a generated boat runs into the Marawah reserve while a phone frame shows the real trip screen from the same fixes; labelled as simulated) and an **on-foot test** that puts a 20 metre zone where you stand, with a walking-pace limit. The trip screen also shows the coast around the boat and warns "Reserve ahead, 400 m" when a boat above the limit is closing on a reserve outline (display only; `reserveAhead` in `js/logic.js`, tested). The page also shows a **sample day sheet** for the rental desk: six generated trips with a drawn track each, labelled simulated.
 
 ## 5. What is built, and what is not
 
@@ -39,7 +39,9 @@ Two ways to see it without a boat: a **sample trip** (generated, labelled as sim
 | Zone check, speed, alarm rules (entry, slowing, speeding up inside, jitter, poor fixes) | Working, with tests (`node test_logic.js`) |
 | Trip screen, siren, vibration, spoken warning, screen kept awake | Working in a desktop browser with generated fixes. Sound and vibration not yet checked on a phone |
 | Reserve outlines for Marawah and Al Yasat | Real, from OpenStreetMap. Outlines only, not seagrass |
-| Sample trip | Working. Simulated |
+| Simulated crossing and sample day sheet | Working. Simulated, labelled as such |
+| Reserve-ahead warning | Working, tested with generated fixes. Distance to the outline, not a travel-time estimate |
+| Coastline on the charts | Real, from OpenStreetMap, simplified to about 70 m |
 | On-foot test | Wiring checked with generated fixes. **Not yet walked by a person** |
 | Trip summary, rental desk, CSV export | Working |
 | Tried on a boat | **Not done** |
@@ -68,6 +70,6 @@ python3 -m http.server 8000     # then open http://localhost:8000
 node test_logic.js              # distance, zones and alarm rules
 ```
 
-Files: `index.html`, `evidence.html`, `css/styles.css`, and in `js/`: `geo.js` (distance, point in zone), `monitor.js` (alarm rules and trip summary), `zones.js` (the two reserve outlines and their source), `chart.js`, `alarm.js`, `main.js`. Reserve outlines © OpenStreetMap contributors, ODbL.
+Files: `index.html`, `evidence.html`, `css/styles.css`, `media/` (photos and footage, sources in evidence.html), and in `js/`: `logic.js` (distance, point in zone, distance to outline, alarm rules, trip session, simulated crossings; all tested), `zones.js` (the two reserve outlines), `coast.js` (coastline), `ui.js` (chart drawing, trip screen, siren), `app.js` (the page, real trips, rental desk). Reserve outlines and coastline © OpenStreetMap contributors, ODbL.
 
 The idea of a dugong slow-zone alarm came from a teammate's plan; all code was written during the hackathon. MIT licence.
