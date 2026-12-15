@@ -1,6 +1,6 @@
 # Tests with real people
 
-Status: **not run yet.** Nothing below is filled in until a real person has done it.
+Status: we have used it ourselves, and friends and teammates have tried it and said it is useful. **The rounds below are not recorded yet.** Nothing is filled in until it has been done and measured.
 
 ## Round 1: on foot (Milestone 3)
 
